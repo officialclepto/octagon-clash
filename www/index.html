@@ -369,7 +369,7 @@ const CL={idle:['Block1',0,50,1,true],block:['Block1',70,82,.3,true],
   dodge:['Stand_Dodge_2',0,42,0,false],stunned:['Hit_Reaction_1',15,45,.5,true],hit:['Hit_Reaction_1',0,72,1.8,false],
   shoot:['Takedown',0,37,0,false],sprawl:['Stand_Dodge_2',18,24,.2,true],gtop:['GroundPound',0,30,1,true],getup:['GetUp',0,54,0,false],
   gbot:['falling_down',20,136,2.2,false],down:['falling_down',0,136,1.25,false],win:['victory',60,400,1,true]};
-const MATK={cross:{d:.5,h:.43,dmg:8,st:8,stun:14},jab:{d:.44,h:.37,dmg:5,st:5,stun:9},hook:{d:.58,h:.41,dmg:9,st:11,stun:18},upper:{d:.63,h:.66,dmg:12,st:15,stun:26},kick:{d:.74,h:.43,dmg:11,st:14,stun:20}};
+const MATK={cross:{d:.5,h:.43,dmg:8,st:8,stun:14},jab:{d:.44,h:.37,dmg:5,st:5,stun:9},hook:{d:.58,h:.41,dmg:9,st:11,stun:18},upper:{d:.63,h:.66,dmg:12,st:15,stun:26},kick:{d:.74,h:.43,dmg:11,st:14,stun:20},kick2:{d:.62,h:.45,dmg:10,st:12,stun:16},kick3:{d:.75,h:.5,dmg:12,st:15,stun:22},elbow:{d:.55,h:.4,dmg:11,st:10,stun:22},knee:{d:.6,h:.5,dmg:12,st:12,stun:22}};
 const FB={upper:['mx_Jab_Cross',18,54,0,false],dodge:['mx_Center_Block',6,60,0,false],stunned:['mx_Head_Hit',36,60,.4,true],sprawl:['mx_Center_Block',24,40,.3,true],
   down:['mx_Sweep_Fall',40,150,1.3,false],win:['mx_Taunt',0,170,1,true],idle:['mx_Mma_Idle',0,300,1,true],block:['mx_Body_Block',70,86,.3,true]};
 function mclip(f,c,dur){
@@ -386,13 +386,20 @@ window.applyMx=function(){
     jab:['mx_Lead_Jab_1',0,60,0,false],cross:['mx_Jab_Cross',24,66,0,false],sub:['mx_Double_Leg_Takedown_-_Attacker',150,158,.12,true],hook:['mx_Hook_1',18,72,0,false],kick:['mx_Mma_Kick',9,81,0,false],
     hit:['mx_Head_Hit',0,84,2,false],bodyhit:['mx_Hit_To_Body',0,72,1.8,false],
     shoot:['mx_Double_Leg_Takedown_-_Attacker',18,66,0,false],gtop:['mx_Double_Leg_Takedown_-_Attacker',150,222,1.2,true],
-    gbot:['mx_Double_Leg_Takedown_-_Victim',36,130,1.4,false],getup:['mx_Getting_Up_1',0,108,0,false],taunt:['mx_Taunt',0,170,1.5,false]});
+    gbot:['mx_Double_Leg_Takedown_-_Victim',36,130,1.4,false],getup:['mx_Getting_Up_1',0,108,0,false],taunt:['mx_Taunt',0,170,1.5,false],
+    upper:['mx_Uppercut',12,60,0,false],kick2:['mx_Mma_Kick_2',6,72,0,false],kick3:['mx_Roundhouse_Kick',24,96,0,false],elbow:['mx_Illegal_Elbow_Punch',18,78,0,false],knee:['mx_Illegal_Knee',18,78,0,false],
+    stunned:['mx_Dizzy_Idle',0,256,1.2,true],walkF:['mx_Short_Step_Forward',0,60,1.4,true],walkB:['mx_Step_Backward',0,50,1.4,true],sideL:['mx_Short_Left_Side_Step',0,48,1.4,true],sideR:['mx_Short_Right_Side_Step',0,52,1.4,true],
+    down:['mx_Knocked_Out',60,200,1.15,false],down2:['mx_Knocked_Down',18,150,1.1,false],liver:['mx_Livershot_Knockdown',0,72,1,false]});
+  Object.assign(MATK.upper,{d:.6,h:.5});
+  if(PROF.tp)PROF.tp.cl={idle:['mx_Fight_Idle',0,140,1,true],taunt:['mx_Taunt_1',0,230,1.4,false],win:['mx_Victory',0,270,1,true]};
+  if(PROF.clepto)PROF.clepto.cl={win:['victory',60,400,1,true]};
   Object.assign(MATK.jab,{d:.46,h:.45});Object.assign(MATK.hook,{d:.55,h:.44});Object.assign(MATK.kick,{d:.75,h:.46});
   F.forEach(f=>{if(f.model){f.model.cur=null;mplay(f,f.act)}});
 };
-function mplay(f,act){const m=f.model;if(m.lockTo&&performance.now()<m.lockTo&&(act==='idle'||act==='block'))return;m.lockTo=0;mclip(f,CL[act]||CL.idle,f.dur)}
+function clipFor(f,k){const o=f.prof&&f.prof.cl;return (o&&o[k]&&f.model.groups[o[k][0]])?o[k]:CL[k]}
+function mplay(f,act){const m=f.model;if(m.lockTo&&performance.now()<m.lockTo&&(act==='idle'||act==='block'))return;m.lockTo=0;if(act==='idle'&&f.mv&&CL[f.mv])act=f.mv;mclip(f,clipFor(f,act)||clipFor(f,'idle'),f.dur)}
 function mhit(f,body){const m=f.model;if(!m||!(f.act==='idle'||f.act==='block'))return;m.lockTo=performance.now()+(body?500:450);m.cur=null;mclip(f,(body&&CL.bodyhit)||CL.hit)}
-function mwin(f){if(f.model){f.model.lockTo=performance.now()+1e9;f.model.cur=null;mclip(f,CL.win)}}
+function mwin(f){if(f.model){f.model.lockTo=performance.now()+1e9;f.model.cur=null;mclip(f,clipFor(f,'win'))}}
 
 function buildMoves(r,groups){
   const bones=r.transformNodes.filter(t=>t.name.startsWith('mixamorig:'));
@@ -500,7 +507,7 @@ function retarget(r,restT,data,groups){
     g.enableBlending=true;g.blendingSpeed=.15;groups['mx_'+name]=g;
   }
 }
-let MXP=null;const getMx=()=>MXP||(MXP=fetch('models/mixamo_anims.json').then(x=>x.json()));
+let MXP=null;const getMx=()=>MXP||(MXP=Promise.all(['models/mixamo_anims.json','models/mixamo_anims2.json'].map(u=>fetch(u).then(x=>x.json()).catch(()=>({})))).then(a=>Object.assign({},...a)));
 let loaded=0;
 function loadModel(fx,js,vname,scale,label){let f;
   if(!B.SceneLoader||!B.SceneLoader.ImportMeshAsync){$('mload').textContent='3D model loader unavailable — using stand-ins';return}
@@ -532,11 +539,12 @@ const ATK={
   hook:{d:.5,h:.5,dmg:9,st:11,stun:18,name:'HOOK'},
   upper:{d:.58,h:.52,dmg:12,st:15,stun:26,name:'UPPERCUT'},
   kick:{d:.66,h:.55,dmg:11,st:14,stun:20,name:'KICK'},
-  cross:{d:.4,h:.45,dmg:8,st:8,stun:14,name:'CROSS'}};
+  cross:{d:.4,h:.45,dmg:8,st:8,stun:14,name:'CROSS'},
+  kick2:{d:.62,h:.55,dmg:10,st:12,stun:16},kick3:{d:.7,h:.55,dmg:12,st:15,stun:22},elbow:{d:.48,h:.5,dmg:11,st:10,stun:22},knee:{d:.55,h:.55,dmg:12,st:12,stun:22}};
 function pose(f,T){
   const P=Object.assign({},GUARD),p=f.dur?Math.min(f.t/f.dur,1):0,b=Math.sin(T*5.5+f.seed);
   P.crouch+=b*.012;P.ox=Math.sin(T*.9+f.seed)*.06;P.oz=Math.sin(T*1.3+f.seed)*.05;
-  const a=f.act;
+  let a=f.act;if(a==='kick2'||a==='kick3'||a==='knee')a='kick';if(a==='elbow')a='hook';
   if(a==='jab'){const e=bell(p,ATK.jab.h);P.lsx=lerp(-1.15,-1.6,e);P.le=lerp(-1.95,-.05,e);P.lsz=lerp(.22,.04,e);P.ty=lerp(.22,.5,e);P.tx+=.1*e;P.oz+=.1*e}
   else if(a==='cross'){const e=bell(p,ATK.cross.h);P.rsx=lerp(-1,-1.58,e);P.re=lerp(-2.05,-.08,e);P.rsz=lerp(-.22,-.05,e);P.ty=lerp(.22,-.45,e);P.tx+=.12*e;P.oz+=.1*e}
   else if(a==='hook'){const e=bell(p,ATK.hook.h);P.ty=lerp(.22,-.75,e);P.rsx=lerp(-1,-1.52,e);P.re=lerp(-2.05,-1.45,e);P.rsz=lerp(-.22,.95,e);P.tx+=.12*e;P.oz+=.08*e}
@@ -630,7 +638,7 @@ function names(){F.forEach((f,i)=>{$('n'+i).textContent=f.prof.name;$('t'+i).tex
 const UPS=['pow','spd','chin','cardio'],UPN={pow:'Power',spd:'Speed',chin:'Chin',cardio:'Cardio'};
 let CAR=LS.get('career',null);
 function stat(f,k){let v=f.prof.stats[k];if(G.mode==='career'){if(f.isP)v*=1+.05*(CAR.up[k]||0);else v*=1+(LADDER[CAR.step]||LADDER[4]).boost}return v}
-const REACH={jab:1.78,cross:1.72,hook:1.58,upper:1.48,kick:2.05};
+const REACH={jab:1.78,cross:1.72,hook:1.58,upper:1.48,kick:2.05,kick2:1.95,kick3:2.05,elbow:1.36,knee:1.36};
 
 /* ---------- game state ---------- */
 const G={on:false,mode:'quick',round:1,maxR:3,clock:60,pause:0,ground:null,over:false,shake:0,stats:{thrown:0,landed:0,td:0,kd:0,best:0},
@@ -644,6 +652,8 @@ function attack(f,kind){
   if(!live()||G.ground||busy(f))return false;
   const now=T;
   if(kind==='jab'&&f.lastAtk==='jab'&&now-f.lastT<.75)kind='cross';
+  if(G.gap<1.36){if(kind==='hook')kind='elbow';else if(kind==='kick')kind='knee'}
+  if(kind==='kick'){const r=Math.random();kind=r<.34?'kick':r<.67?'kick2':'kick3'}
   f.lastAtk=kind;f.lastT=now;
   const a=(f.atk||ATK)[kind];setAct(f,kind,a.d/stat(f,'spd')*(f.st<a.st?1.3:1));
   if(f.isP){G.stats.thrown++;maybeReact(kind)}
@@ -681,7 +691,7 @@ function resolve(att,def,a){
   if(def.act==='stunned')dmg*=1.3;
   if(def.act==='shoot'&&def.t<def.dur*.6){dmg*=1.4;big=true;setAct(def,'idle');if(att.isP)call('KNEE!')}
   if(dmg>10)big=true;
-  def.hp=Math.max(0,def.hp-dmg);def.stun+=a.stun*low;def.hitT=1;mhit(def,kind==='kick');
+  def.hp=Math.max(0,def.hp-dmg);def.stun+=a.stun*low;def.hitT=1;mhit(def,kind==='kick2'||kind==='knee');
   if(att.isP)G.stats.landed++;
   spark(hp,big?40:18);if(big)spray(hp,26);else if(Math.random()<.5)spray(hp,8);
   thud(big?90:130,big?.22:.12,big?.95:.55);hitstop(big?.11:.055);
@@ -726,7 +736,8 @@ function ko(f,how){
   if(G.over)return;G.over=true;G.on=false;G.koT=T;$('pad').classList.add('hide');$('pbtn').classList.add('hide');
   const sub=how==='sub';
   endGround();prompt(null);
-  setAct(f,sub?'gbot':'down');setAct(f.foe,'idle');mwin(f.foe);if(!f.isP)G.stats.kd++;
+  setAct(f,sub?'gbot':'down');setAct(f.foe,'idle');mwin(f.foe);
+  if(!sub&&f.model){const c=(how==='kick2'||how==='knee')&&CL.liver?CL.liver:Math.random()<.5&&CL.down2?CL.down2:null;if(c){f.model.cur=null;mclip(f,c)}}if(!f.isP)G.stats.kd++;
   call(sub?'TAP OUT!':'KO!');roar(.6,3.5);if(!sub){thud(60,.5,1);G.slow=1.5;hitstop(.14);vib([80,40,120])}ding();
   setTimeout(()=>say(sub?'He taps! It is all over!':'It is all over!'),500);
   setTimeout(()=>finish(f.isP?'lose':'win',sub?'SUB':'KO',`Round ${G.round} · ${fmt(60-G.clock)}`),2900);
@@ -783,7 +794,7 @@ function aiMove(dt){
 }
 function startRound(n){
   G.round=n;G.clock=60;G.pause=1.6;G.ground=null;G.sub=null;G.aiQueue=[];prompt(null);G.gap=2.4;
-  F.forEach(f=>{if(n>1)f.hp=Math.min(100,f.hp+8);f.st=100;f.stun=0;f.counter=0;f.combo=0;setAct(f,'idle')});
+  F.forEach(f=>{f.mv=null;if(n>1)f.hp=Math.min(100,f.hp+8);f.st=100;f.stun=0;f.counter=0;f.combo=0;setAct(f,'idle')});
   $('rnd').textContent=`RD ${n} / ${G.maxR}`;if(G.intro>0)return;call(n===G.maxR&&n>1?'FINAL ROUND':`ROUND ${n}`);setTimeout(ding,500);
   say((n===G.maxR&&n>1?'Final round':'Round '+['one','two','three'][n-1])+'. Fight!');
 }
@@ -798,7 +809,7 @@ function newFight(mode){
   G.intro=INTRO;startRound(1);
   // walkout intro
   G.pause=99;$('pad').classList.add('hide');$('pbtn').classList.add('hide');
-  F.forEach(f=>{if(f.model&&CL.taunt){f.model.lockTo=performance.now()+INTRO*1000;f.model.cur=null;mclip(f,CL.taunt)}});
+  F.forEach(f=>{if(f.model&&CL.taunt){f.model.lockTo=performance.now()+INTRO*1000;f.model.cur=null;mclip(f,clipFor(f,'taunt'))}});
   showCard(F[1]);setTimeout(()=>{if(G.intro>0)showCard(F[0])},INTRO*500);
   say('Fighting out of Port Huron, Michigan');
 }
@@ -932,7 +943,10 @@ function step(dt){
       const pv=canP?my*1.5*stat(P,'spd')*(P.act==='block'?.5:1):0;
       const av=aiMove(dt);
       G.gap=Math.max(1.2,Math.min(3.1,G.gap+(pv+av)*dt));
-      if(canP)G.ang+=mx*1.1*dt*stat(P,'spd');
+      if(canP)G.ang-=mx*1.1*dt*stat(P,'spd');
+      const pm=!canP?null:Math.abs(my)>Math.abs(mx)?(Math.abs(pv)>.1?(pv<0?'walkF':'walkB'):null):(Math.abs(mx)>.15?(mx>0?'sideR':'sideL'):null);
+      const om=Math.abs(av)>.1?(av<0?'walkF':'walkB'):(pm==='sideR'||pm==='sideL'?pm:null);
+      [[P,pm],[O,om]].forEach(([f,m])=>{if(f.mv!==m){f.mv=m;if(f.model&&f.act==='idle'&&!(f.model.lockTo&&performance.now()<f.model.lockTo)){mplay(f,'idle')}}});
       if(Math.abs(pv)>.05||Math.abs(mx)>.05)P.st=Math.max(0,P.st-1.5*dt);
       $('movehint').style.opacity=T<20?.8:0;
     }

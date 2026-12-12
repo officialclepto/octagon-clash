@@ -1,0 +1,8 @@
+{
+  "appId": "com.christopherhoffmanfilms.octagonclash",
+  "appName": "Octagon Clash",
+  "webDir": "www",
+  "backgroundColor": "#08090d",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" }
+}

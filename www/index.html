@@ -2,7 +2,11 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Fight Night MMA prototype</title>
+<title>Octagon Clash · Motor City MMA</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="img/manifest.webmanifest">
+<meta name="theme-color" content="#05070c">
 <meta name="claude:search" content="A playable 3D mobile MMA fighting game set inside an octagon cage in a dark arena, with two selectable fighters, quick fights, difficulty levels and a career ladder to a title belt. Move with a thumb joystick, then jab, cross, hook, uppercut, kick, slip, block, shoot takedowns, ground-and-pound and lock submissions. Similar to mobile fighting games like Real Boxing or Midnight Fight Club.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
@@ -143,6 +147,55 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .card .where{color:var(--steel);font-size:18px;margin-bottom:14px}
 .lbl{color:var(--steel);font-size:15px;font-weight:700;text-align:left;margin:10px 0 6px}
 .pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+body.menuing #hud,body.menuing #rnd{visibility:hidden}
+#menu{align-items:start}
+#title{background:radial-gradient(ellipse at 50% 30%,rgba(31,111,209,.18),transparent 60%),linear-gradient(180deg,rgba(5,7,12,.35),rgba(5,7,12,.92) 75%)}
+.tcard{text-align:center;width:min(640px,100%)}
+.tcard .badge{width:clamp(120px,22vh,210px);height:auto;filter:drop-shadow(0 0 24px rgba(40,140,255,.55));animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.tcard h1{font-size:clamp(46px,10vh,92px);margin:4px 0 0;text-shadow:0 4px 0 var(--red),0 0 30px rgba(0,0,0,.8);letter-spacing:.02em}
+.tcard .where{color:var(--steel);font-size:18px;letter-spacing:.08em;text-transform:uppercase}
+.tbtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:16px 0 8px}
+.tcard .how{text-align:left;max-width:520px;margin:6px auto}
+.cred{margin-top:10px;color:#6e7685;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+.lnk{background:none;border:0;color:var(--steel);font:700 18px "Barlow Condensed",system-ui;min-height:44px;padding:0 8px;letter-spacing:.06em}
+.sel{width:min(1120px,100%)}
+.selTop{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin-bottom:8px}
+.selTop h2{font-size:clamp(24px,5vh,38px);text-align:left}
+.slots{display:flex;gap:8px}
+.slot{display:flex;align-items:center;gap:8px;min-height:48px;padding:3px 12px 3px 3px;background:rgba(255,255,255,.06);border:0;border-bottom:4px solid var(--red);opacity:.6;font-weight:700;font-size:16px}
+.slot.blue{border-bottom-color:var(--blue)}.slot[aria-pressed=true]{opacity:1;background:rgba(255,255,255,.14);outline:2px solid #fff;outline-offset:-2px}
+.slot img{width:40px;height:40px;object-fit:cover;object-position:50% 20%;background:#15171d}
+.slot small{display:block;color:var(--steel);font-size:12px;letter-spacing:.08em}
+.selBody{display:grid;grid-template-columns:minmax(210px,32%) minmax(0,1fr);gap:16px;align-items:start}
+.hero{position:relative;background:linear-gradient(180deg,rgba(208,34,46,.35),rgba(10,11,16,.9) 62%);border-top:5px solid var(--red);padding:0 14px 12px;text-align:left;overflow:hidden}
+.hero.blue{background:linear-gradient(180deg,rgba(31,111,209,.38),rgba(10,11,16,.9) 62%);border-top-color:var(--blue)}
+.hero img{display:block;width:100%;max-height:34vh;object-fit:contain;object-position:50% 100%;margin:0 auto}
+.hero b.nm{display:block;font:clamp(28px,5.5vh,44px) Anton,Impact,sans-serif;line-height:1;margin-top:4px}
+.hero .meta{color:#cfd3da;font-size:16px;font-weight:700}.hero .rec{font:22px Anton,Impact,sans-serif;color:#fff;letter-spacing:.04em}
+.hero .rec em{font-style:normal;color:var(--steel);font:700 13px system-ui;margin-right:6px;letter-spacing:.08em}
+.hero .cb{position:absolute;top:10px;right:10px;font:700 12px system-ui;background:#f5c542;color:#111;padding:3px 8px}
+.divs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.divs button{min-height:38px;padding:0 12px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.04);font-weight:700;font-size:15px;letter-spacing:.04em}
+.divs button[aria-pressed=true]{border-color:#fff;background:rgba(255,255,255,.16)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:7px}
+.tile{position:relative;padding:0;border:0;background:#121319;text-align:left;overflow:hidden;border-bottom:3px solid transparent}
+.tile img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 18%;background:linear-gradient(#1a1c24,#0d0e12)}
+.tile b{display:block;font:16px Anton,Impact,sans-serif;padding:4px 6px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile small{display:block;color:var(--steel);font-size:13px;font-weight:700;padding:0 6px 5px}
+.tile[aria-pressed=true]{outline:3px solid #fff;outline-offset:-3px;border-bottom-color:var(--red)}
+.tile.blue[aria-pressed=true]{border-bottom-color:var(--blue)}
+.tile .tag{position:absolute;top:5px;left:5px;font:700 11px system-ui;padding:2px 6px;background:var(--red);color:#fff}
+.tile .tag.b{background:var(--blue)}.tile .cb2{position:absolute;top:5px;right:5px;font:700 11px system-ui;padding:2px 6px;background:#f5c542;color:#111}
+#fload{position:absolute;inset:0;z-index:8;display:grid;place-items:center;background:radial-gradient(ellipse at center,#141824,#05070c 70%);text-align:center}
+#fload.hide{display:none}
+#fload .fl2{display:flex;align-items:center;gap:clamp(14px,4vw,48px);justify-content:center}
+#fload .fl2 div{width:clamp(110px,22vw,200px)}#fload img{width:100%;display:block;border-bottom:5px solid var(--red)}#fload .b img{border-bottom-color:var(--blue)}
+#fload b{display:block;font:clamp(18px,3vw,28px) Anton,Impact,sans-serif;margin-top:6px}#fload i{font:clamp(28px,5vw,54px) Anton,Impact,sans-serif;font-style:normal;color:var(--steel)}
+#fload span{display:block;margin-top:14px;color:var(--steel);font:22px Anton,Impact,sans-serif;letter-spacing:.08em;animation:blink 1s infinite}@keyframes blink{50%{opacity:.4}}
+#cgCard{position:absolute;right:calc(18px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));background:var(--panel);border-right:6px solid var(--red);padding:8px 18px 10px;text-align:right;pointer-events:none;animation:slide .4s ease-out;z-index:3}
+#cgCard.hide{display:none}#cgCard small{display:block;color:var(--steel);font-weight:700;font-size:14px;letter-spacing:.06em}#cgCard b{display:block;font:clamp(34px,7vw,58px) Anton,Impact,sans-serif;line-height:1}#cgCard span{color:var(--steel);font-size:14px}
+@media (max-height:520px){.selTop h2{font-size:24px}.hero b.nm{font-size:26px}.hero .meta{font-size:14px}.tile small{white-space:nowrap}.tcard .badge{width:96px}.tcard h1{font-size:44px}.hero img{max-height:28vh}.selTop{margin-bottom:4px}.grid{grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}.tile b{font-size:14px}.tile small{font-size:12px}}
 .fc{position:relative}.fc:disabled{opacity:.18}.fc .cb{position:absolute;top:6px;right:8px;font:700 12px system-ui;font-style:normal;background:#f5c542;color:#111;padding:2px 6px}
 .fc{background:rgba(255,255,255,.06);border:0;border-top:4px solid var(--red);padding:10px 12px;text-align:left;opacity:.55}
 .fc.blue{border-top-color:var(--blue)}
@@ -184,20 +237,12 @@ details.how b{color:#fff}
 .toggles button{min-height:46px;border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.05);font-weight:700;font-size:18px}
 </style>
 <style>@media (max-height:500px){#menu .card,#career .card{width:min(760px,100%)}#menu h1{font-size:38px;margin:0}#menu .logo{width:60px}#menu .where{font-size:14px;margin-bottom:2px}#menu .sbars{display:none}#menu .fc{padding:5px 10px}#menu .fc b{font-size:19px}#menu .fc span{font-size:12px}#menu .lbl{margin:4px 0 3px;font-size:13px}#menu .row{margin-top:8px}#menu .go{min-height:46px;font-size:21px;padding:8px 26px}#menu .seg button{min-height:38px;font-size:15px}#menu details.how{margin-top:8px}}</style>
-<div id="menu" class="ov hide">
-  <div class="card">
-    <img src="img/mcmma.png" alt="Motor City MMA, Port Huron, MI" class="logo">
+<div id="title" class="ov hide">
+  <div class="tcard">
+    <img src="img/badge.png" alt="Motor City MMA, Port Huron, MI" class="badge">
     <h1>OCTAGON CLASH</h1>
-    <div class="where">McMorran Arena · Port Huron, MI</div>
-    <div class="lbl">Your fighter</div>
-    <div class="pick" id="pick"></div>
-    <div class="lbl">Opponent</div>
-    <div class="pick" id="opp"></div>
-    <div class="opts">
-      <div><div class="lbl">Difficulty</div><div class="seg" id="diff"><button data-v="0">Easy</button><button data-v="1">Normal</button><button data-v="2">Hard</button></div></div>
-      <div><div class="lbl">Rounds</div><div class="seg" id="rnds"><button data-v="1">1</button><button data-v="3">3</button></div></div>
-    </div>
-    <div class="row"><button class="go" id="start">QUICK FIGHT</button><button class="go alt" id="careerBtn">CAREER</button></div>
+    <div class="where">Motor City MMA · Port Huron, MI</div>
+    <div class="tbtns"><button class="go" id="tQuick">QUICK FIGHT</button><button class="go alt" id="tCareer">CAREER</button></div>
     <details class="how"><summary>Controls</summary><div>
       <div><b>Move</b> — put your thumb anywhere on the left · W/S, Q/E</div><div><b>Jab</b> — tap right side or J</div>
       <div><b>Jab, jab</b> — throws a cross</div><div><b>Hook / Kick</b> — K / L</div>
@@ -205,10 +250,29 @@ details.how b{color:#fff}
       <div><b>Block</b> — hold, or Space</div><div><b>Takedown</b> — SHOOT or T</div>
       <div><b>Ground</b> — tap fast to strike or escape</div><div><b>Submission</b> — SUB on top</div>
     </div></details>
-    <div class="note" id="mload">Loading 3D fighters…</div>
-    <div class="note">Sample stats until the real roster is signed off. Strikes only land in range: step in to fight, step out to rest.</div>
+    <div class="cred">A Christopher Hoffman Films game</div>
   </div>
 </div>
+<div id="menu" class="ov hide">
+  <div class="sel">
+    <div class="selTop"><button class="lnk" id="selBack" aria-label="Back to title">‹ BACK</button><h2 id="selH">CHOOSE YOUR FIGHTER</h2><div class="slots" id="slots"></div></div>
+    <div class="selBody">
+      <div class="hero" id="hero"></div>
+      <div class="selR">
+        <div class="divs" id="divs" role="tablist" aria-label="Weight class"></div>
+        <div class="grid" id="grid"></div>
+        <div class="opts" id="qopts">
+          <div><div class="lbl">Difficulty</div><div class="seg" id="diff"><button data-v="0">Easy</button><button data-v="1">Normal</button><button data-v="2">Hard</button></div></div>
+          <div><div class="lbl">Rounds</div><div class="seg" id="rnds"><button data-v="1">1</button><button data-v="3">3</button></div></div>
+        </div>
+        <div class="row"><button class="go" id="start">FIGHT</button></div>
+        <div class="note" id="mload">Loading fighters…</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="fload" class="hide"></div>
+<div id="cgCard" class="hide"><small>RING CARD · MS. COURTNEY</small><b id="cgN">ROUND 2</b><span>Tap to skip</span></div>
 <div id="career" class="ov hide">
   <div class="card">
     <div class="eyebrow">Career mode</div>
@@ -240,7 +304,7 @@ details.how b{color:#fff}
     <div class="row"><button class="go" id="again">REMATCH</button><button class="go ghost" id="endMenu">MENU</button></div>
   </div>
 </div>
-<div id="load"><div><img src="img/mcmma.png" alt="" class="logo" style="display:block;margin:0 auto 10px"><span>LOADING ARENA…</span></div></div>
+<div id="load"><div><img src="img/badge.png" alt="" class="logo" style="display:block;margin:0 auto 10px"><span>LOADING ARENA…</span></div></div>
 <div id="tape" class="hide"></div>
 </div>
 
@@ -291,14 +355,20 @@ const matTex=texCanvas(1024,(x,s)=>{
 const floor=B.MeshBuilder.CreateDisc('mat',{radius:R,tessellation:8},scene);
 floor.rotation.x=Math.PI/2;floor.position.y=.002;
 const fm=new B.StandardMaterial('fm',scene);fm.diffuseTexture=matTex;fm.specularColor=new C3(.12,.12,.12);floor.material=fm;floor.receiveShadows=true;
-const apron=B.MeshBuilder.CreateCylinder('apron',{diameter:R*2+.9,height:.7,tessellation:8},scene);apron.position.y=-.351;apron.rotation.y=0;apron.material=mat('#121217',.1);
-const trim=B.MeshBuilder.CreateTorus('trim',{diameter:R*2+.5,thickness:.06,tessellation:8},scene);trim.position.y=-.05;trim.material=mat('#e3202f',.2,'#5a0a10');
+const skirtTex=texCanvas(512,(x,s)=>{const g=x.createLinearGradient(0,0,0,s);g.addColorStop(0,'#8d9198');g.addColorStop(1,'#5d6168');x.fillStyle=g;x.fillRect(0,0,s,s);
+  x.globalAlpha=.18;x.strokeStyle='#2a2c31';x.lineWidth=3;for(let i=0;i<s;i+=46){x.beginPath();x.moveTo(i,0);x.quadraticCurveTo(i+14,s*.5,i+4,s);x.stroke()}
+  x.globalAlpha=1;x.fillStyle='#16171b';x.fillRect(0,0,s,s*.12)});skirtTex.uScale=6;
+const skirtM=new B.StandardMaterial('skirt',scene);skirtM.diffuseTexture=skirtTex;skirtM.specularColor=new C3(.05,.05,.05);
+const apron=B.MeshBuilder.CreateCylinder('apron',{diameter:R*2+.9,height:.7,tessellation:8},scene);apron.position.y=-.351;apron.rotation.y=0;apron.material=skirtM;
+const trim=B.MeshBuilder.CreateTorus('trim',{diameter:R*2+.5,thickness:.06,tessellation:8},scene);trim.position.y=-.05;trim.material=mat('#16171b',.2);
 const ground=B.MeshBuilder.CreateGround('g',{width:60,height:60},scene);ground.position.y=-.7;ground.material=mat('#0b0b0f');
 
 const fenceTex=texCanvas(256,(x,s)=>{x.clearRect(0,0,s,s);x.strokeStyle='rgba(150,156,168,.9)';x.lineWidth=2.5;const g=32;for(let i=-s;i<s*2;i+=g){x.beginPath();x.moveTo(i,0);x.lineTo(i+s,s);x.stroke();x.beginPath();x.moveTo(i,s);x.lineTo(i+s,0);x.stroke()}});
 fenceTex.hasAlpha=true;fenceTex.uScale=5;fenceTex.vScale=3;fenceTex.wrapU=fenceTex.wrapV=1;
 const fenceM=new B.StandardMaterial('fence',scene);fenceM.diffuseTexture=fenceTex;fenceM.useAlphaFromDiffuseTexture=true;fenceM.backFaceCulling=false;fenceM.specularColor=new C3(.3,.3,.3);
-const postM=mat('#0e0e12',.25),padM=mat('#c81c2a',.15);
+const postM=mat('#0e0e12',.25),padM=mat('#141418',.15),redPad=mat('#c41f2b',.18),bluePad=mat('#1d63c0',.18);
+const tapeTex=texCanvas(256,(x,s)=>{x.fillStyle='#111216';x.fillRect(0,0,s,s);[['#1f6fd1',.12],['#d0222e',.46],['#1f6fd1',.8]].forEach(([c,u])=>{x.fillStyle=c;x.fillRect(u*s,0,s*.1,s)})});tapeTex.uScale=1;
+const tapeM=new B.StandardMaterial('tape',scene);tapeM.diffuseTexture=tapeTex;tapeM.specularColor=new C3(.15,.15,.15);
 const side=2*R*Math.sin(Math.PI/8);
 const DOORS={};
 for(let i=0;i<8;i++){
@@ -308,12 +378,21 @@ for(let i=0;i<8;i++){
   const am=a+Math.PI/8,mr=R*Math.cos(Math.PI/8);
   const f=B.MeshBuilder.CreatePlane('fp',{width:side,height:1.75,sideOrientation:B.Mesh.DOUBLESIDE},scene);f.material=fenceM;
   if(i===1||i===5){const pv=new B.TransformNode('door'+i,scene);pv.position.set(Math.cos(a)*R,1.0,Math.sin(a)*R);pv.rotation.y=-am-Math.PI/2;f.parent=pv;f.position.set(side/2,0,0);
-    const fr=B.MeshBuilder.CreateBox('doorframe',{width:side,height:.06,depth:.06},scene);fr.parent=pv;fr.position.set(side/2,.86,0);fr.material=padM;
+    // padded door frame: red for the red corner (player), blue for the blue corner
+    const fm2=i===5?redPad:bluePad,dw=Math.min(1.05,side*.42),dh=1.5,th=.1,cx=side/2,cy=-.08;
+    [[dw+th,th,cx,cy+dh/2],[dw+th,th,cx,cy-dh/2],[th,dh,cx-dw/2,cy],[th,dh,cx+dw/2,cy]].forEach(([w,h,x2,y2])=>{const b=B.MeshBuilder.CreateBox('doorframe',{width:w,height:h,depth:.11},scene);b.parent=pv;b.position.set(x2,y2,0);b.material=fm2});
     DOORS[i]={pv,base:pv.rotation.y,open:0,am}}
   else{f.position.set(Math.cos(am)*mr,1.0,Math.sin(am)*mr);f.rotation.y=-am-Math.PI/2}
-  const rail=B.MeshBuilder.CreateCylinder('rail',{diameter:.07,height:side,tessellation:8},scene);
+  const brail=B.MeshBuilder.CreateCylinder('brail',{diameter:.15,height:side,tessellation:10},scene);
+  brail.rotation.z=Math.PI/2;brail.rotation.y=-am-Math.PI/2;brail.position.set(Math.cos(am)*(mr+.03),.1,Math.sin(am)*(mr+.03));brail.material=tapeM;
+  const rail=B.MeshBuilder.CreateCylinder('rail',{diameter:.13,height:side,tessellation:10},scene);
   rail.rotation.z=Math.PI/2;rail.rotation.y=-am-Math.PI/2;rail.position.set(Math.cos(am)*mr,1.92,Math.sin(am)*mr);rail.material=postM;
 }
+/* steps down from the platform at both doors */
+const STEP_R0=(R+.45)*Math.cos(Math.PI/8)-.02,STEP_D=1.05;
+[1,5].forEach(i=>{const am=i*Math.PI/4+Math.PI/8;for(let k=0;k<3;k++){const h=.7-(k+1)*.7/3+.7/3,d=STEP_D/3;
+  const st=B.MeshBuilder.CreateBox('step',{width:1.3,height:h,depth:d},scene);const r=STEP_R0+d*(k+.5);
+  st.position.set(Math.cos(am)*r,-.7+h/2,Math.sin(am)*r);st.rotation.y=-am+Math.PI/2;st.material=k%2?mat('#2a2c31',.1):mat('#1c1d22',.1);st.receiveShadows=true}});
 /* tiers + crowd */
 const tierM=mat('#15161c');
 const prof=[new V3(7.5,-.7,0)];for(let k=0;k<5;k++){const y=-.1+k*.75,r=7.5+k*1.7;prof.push(new V3(r,y,0),new V3(r+1.7,y,0))}prof.push(new V3(16,7,0));
@@ -478,13 +557,15 @@ window.applyMx=function(){
   if(PROF.tp)PROF.tp.cl={idle:['mx_Fight_Idle',0,140,1,true],taunt:['mx_Taunt_1',0,230,1.4,false],win:['mx_Victory',0,270,1,true]};
   if(PROF.clepto)PROF.clepto.cl={win:['victory',60,400,1,true]};
   if(PROF.ben)PROF.ben.cl={idle:['mx_Boxing',0,132,1,true],taunt:['mx_Cheering',0,174,1.3,false],win:['mx_Victory',0,270,1,true]};
+  const V=['mx_Victory',0,270,1,true];
+  [['hayden','mx_Boxing','mx_Taunt'],['joseph','mx_Fight_Idle','mx_Taunt_1'],['blake','mx_Mma_Idle','mx_Cheering'],['james','mx_Fight_Idle','mx_Taunt'],['justus','mx_Boxing','mx_Taunt_1']].forEach(([k,i,t])=>{if(PROF[k])PROF[k].cl={idle:[i,0,i==='mx_Boxing'?132:140,1,true],taunt:[t,0,t==='mx_Taunt_1'?230:170,1.4,false],win:V}});
   Object.assign(MATK.jab,{d:.46,h:.45});Object.assign(MATK.hook,{d:.55,h:.44});Object.assign(MATK.kick,{d:.75,h:.46});
   F.forEach(f=>{if(f.model){f.model.cur=null;mplay(f,f.act)}});
 };
 function clipFor(f,k){const o=f.prof&&f.prof.cl;return (o&&o[k]&&f.model.groups[o[k][0]])?o[k]:CL[k]}
 function mplay(f,act){const m=f.model;if(m.lockTo&&performance.now()<m.lockTo&&(act==='idle'||act==='block'))return;m.lockTo=0;if(act==='idle'&&f.mv&&CL[f.mv])act=f.mv;mclip(f,clipFor(f,act)||clipFor(f,'idle'),f.dur)}
 function mhit(f,body){const m=f.model;if(!m||!(f.act==='idle'||f.act==='block'))return;m.lockTo=performance.now()+(body?500:450);m.cur=null;mclip(f,(body&&CL.bodyhit)||CL.hit)}
-function mwin(f){if(f.model){f.model.lockTo=performance.now()+1e9;f.model.cur=null;mclip(f,clipFor(f,'win'))}}
+function mwin(f){if(G.title&&BELT.ok)G.beltOn=f;if(f.model){f.model.lockTo=performance.now()+1e9;f.model.cur=null;mclip(f,clipFor(f,'win'))}}
 
 function buildMoves(r,groups){
   const bones=r.transformNodes.filter(t=>t.name.startsWith('mixamorig:'));
@@ -608,16 +689,28 @@ function loadModel(key,js,vname,scale,label){const f={root:null};
       g.targetedAnimations.forEach(ta=>{if(ta.target&&ta.target.name==='mixamorig:Hips'&&ta.animation.targetProperty==='position')ta.animation.getKeys().forEach(k=>{k.value.x=0;k.value.z=0})})});
     try{buildMoves(r,groups)}catch(e){}
     const mats=[];r.meshes.forEach(m=>{if(m.material&&'albedoColor' in m.material&&!mats.includes(m.material))mats.push(m.material)});
-    MODELS[key]={wrap,groups,cur:null,mats,tint:-1};assignModels();
+    MODELS[key]={wrap,groups,cur:null,mats,tint:-1,npc:!!NPC[key],key};if(NPC[key])npcReady(key);else assignModels();
     return getMx().then(d=>{retarget(r,restT,d,groups);
-      if(++mxDone===ROSTER.length){window.__mxReady=true;$('mload').textContent='3D fighters loaded'}
+      ++mxDone;
       if(window.applyMx)applyMx();assignModels()});
   }).catch(e=>{console.warn(label,e);$('mload').textContent='Could not load '+label+' 3D model — using stand-in'});
 }
 // roster models load one after another (player's pick first)
-const MODEL_SRC={clepto:['models/clepto.js','CLEPTO_GLB',.95],tp:['models/tp.js','TP_GLB',1.02],ben:['models/ben.js','BEN_GLB',.965]};
-setTimeout(()=>{const order=[...new Set([SEL.pick,SEL.opp,...ROSTER])].filter(k=>MODEL_SRC[k]);
-  order.reduce((pr,k)=>pr.then(()=>loadModel(k,...MODEL_SRC[k],PROF[k].name)),Promise.resolve())},0);
+// scale = height in metres / 1.9 (Meshy normalises every model to 1.9 m)
+const MODEL_SRC={clepto:['models/clepto.js','CLEPTO_GLB',.95],tp:['models/tp.js','TP_GLB',1.02],ben:['models/ben.js','BEN_GLB',.965],
+  hayden:['models/hayden.js','HAYDEN_GLB',.856],joseph:['models/joseph.js','JOSEPH_GLB',.896],blake:['models/blake.js','BLAKE_GLB',.909],
+  james:['models/james.js','JAMES_GLB',.976],justus:['models/justus.js','JUSTUS_GLB',.99],courtney:['models/courtney.js','COURTNEY_GLB',.88]};
+const NPC={courtney:1};
+// models load on demand: only the two fighters in the next fight (plus the ring card girl) are kept in memory
+const MLOAD={};
+function ensureModel(k){if(!MODEL_SRC[k])return Promise.resolve();if(MODELS[k])return Promise.resolve();
+  return MLOAD[k]||(MLOAD[k]=(loadModel(k,...MODEL_SRC[k],PROF[k]?PROF[k].name:k)||Promise.resolve()))}
+function trimModels(){const keep=new Set(F.map(f=>f.prof.key));
+  const ks=Object.keys(MODELS).filter(k=>!NPC[k]&&!keep.has(k)&&k!==SEL.pick&&k!==SEL.opp);
+  while(Object.keys(MODELS).filter(k=>!NPC[k]).length>4&&ks.length){const k=ks.shift(),m=MODELS[k];
+    try{Object.values(m.groups).forEach(g=>{g.stop();g.dispose()});m.wrap.getChildMeshes().forEach(x=>sg.removeShadowCaster(x));m.wrap.dispose(false,true)}catch(e){console.warn('trim',e)}
+    delete MODELS[k];delete MLOAD[k]}}
+setTimeout(()=>{Promise.all([ensureModel(SEL.pick),ensureModel(SEL.opp)]).then(()=>{window.__mxReady=true;$('mload').textContent=''})},0);
 
 /* ---------- poses ---------- */
 const GUARD={lsx:-1.15,lsy:0,lsz:.22,le:-1.95,rsx:-1.0,rsy:0,rsz:-.22,re:-2.05,lhx:-.28,lhz:-.05,lk:.38,rhx:.18,rhz:.05,rk:.32,tx:.08,ty:.22,tz:0,hx:-.05,hy:-.15,crouch:.06,ox:0,oz:0,bx:0,by:0};
@@ -669,7 +762,7 @@ function apply(f,P,dt){
   f.hips.position.y-= (1-Math.cos(c.lk*.5))*.25;
   f.body.rotation.x=-1.5*f.fall;f.body.position.y=.17*f.fall;f.body.position.z=(f.act==='gbot'?.3:-.55)*f.fall;
   f.root.rotation.y=f.ry;const s=Math.sin(f.ry),co=Math.cos(f.ry),ox=c.ox,oz=c.oz;
-  f.root.position.set(f.base.x+co*ox+s*oz,0,f.base.z-s*ox+co*oz);
+  f.root.position.set(f.base.x+co*ox+s*oz,f.base.y||0,f.base.z-s*ox+co*oz);
   if(f.model){const w=f.model.wrap,atk=!!ATK[f.act];
     const real=atk||['dodge','down','gbot','stunned','shoot','sprawl','gtop','getup'].includes(f.act);
     w.position.y=real?0:-Math.max(0,c.crouch-.06)*.85;w.position.z=0;
@@ -713,25 +806,39 @@ const PROF={
   tp:{key:'tp',name:'TP',nick:'"Tone"',from:'Port Huron, MI',h:`6'4"`,wt:'235 lb',cls:'Heavyweight',bpm:78,color:'blue',
     stats:{pow:1.22,spd:.9,chin:1.15,cardio:.92},reach:1.08,style:'Power puncher',ai:{jab:.2,combo:.12,hook:.2,upper:.14,kick:.1,shoot:.1,block:.09,dodge:.05},range:1.45},
   ben:{key:'ben',name:'BEN KENNY',nick:'Lightweight Champion',from:'Port Huron, MI',h:`6'0"`,wt:'155 lb',cls:'Lightweight',bpm:88,color:'red',champ:true,
-    stats:{pow:1.08,spd:1.06,chin:1.08,cardio:1.08},reach:1.03,style:'All-rounder',ai:{jab:.24,combo:.18,hook:.14,upper:.1,kick:.14,shoot:.09,block:.07,dodge:.04},range:1.55}};
-const ROSTER=['clepto','tp','ben'];
+    stats:{pow:1.08,spd:1.06,chin:1.08,cardio:1.08},reach:1.03,style:'All-rounder',ai:{jab:.24,combo:.18,hook:.14,upper:.1,kick:.14,shoot:.09,block:.07,dodge:.04},range:1.55},
+  hayden:{key:'hayden',name:'HAYDEN SMITH',nick:'',rec:'1-1',from:'Port Huron, MI',h:`5'4"`,wt:'125 lb',cls:'Flyweight',bpm:100,color:'red',
+    stats:{pow:.9,spd:1.15,chin:.95,cardio:1.12},reach:.94,style:'Speed striker',ai:{jab:.32,combo:.2,hook:.1,upper:.08,kick:.15,shoot:.05,block:.06,dodge:.04},range:1.5},
+  joseph:{key:'joseph',name:'JOSEPH HAYDEN',nick:'',rec:'1-2',from:'Port Huron, MI',h:`5'7"`,wt:'135 lb',cls:'Bantamweight',bpm:92,color:'red',
+    stats:{pow:1,spd:1.05,chin:.98,cardio:1},reach:.97,style:'Pressure fighter',ai:{jab:.24,combo:.2,hook:.16,upper:.1,kick:.12,shoot:.08,block:.06,dodge:.04},range:1.45},
+  blake:{key:'blake',name:'BLAKE BENNETT',nick:'',rec:'3-3',from:'Port Huron, MI',h:`5'8"`,wt:'135 lb',cls:'Bantamweight',bpm:90,color:'red',
+    stats:{pow:.98,spd:1.08,chin:1.02,cardio:1.1},reach:.98,style:'Wrestler',ai:{jab:.24,combo:.14,hook:.12,upper:.08,kick:.1,shoot:.18,block:.09,dodge:.05},range:1.5},
+  james:{key:'james',name:'JAMES SARGENT',nick:'',rec:'1-1',from:'Port Huron, MI',h:`6'1"`,wt:'185 lb',cls:'Middleweight',bpm:84,color:'red',
+    stats:{pow:1.12,spd:1,chin:1.06,cardio:1},reach:1.04,style:'Power striker',ai:{jab:.22,combo:.14,hook:.18,upper:.12,kick:.14,shoot:.08,block:.08,dodge:.04},range:1.5},
+  justus:{key:'justus',name:'JUSTUS HORNBUCKLE',nick:'',rec:'2-0',from:'Port Huron, MI',h:`6'2"`,wt:'250 lb',cls:'Heavyweight',bpm:76,color:'red',
+    stats:{pow:1.24,spd:.9,chin:1.16,cardio:.95},reach:1.06,style:'Knockout artist',ai:{jab:.2,combo:.12,hook:.22,upper:.14,kick:.08,shoot:.1,block:.09,dodge:.05},range:1.45}};
+const DIVS=['Flyweight','Bantamweight','Featherweight','Lightweight','Welterweight','Middleweight','Heavyweight'];
+const lbs=k=>parseInt(PROF[k].wt)||0;
+function recSay(r){if(!r)return'';const[w,l,d]=r.split('-').map(Number);return `${w} win${w==1?'':'s'}, ${l} loss${l==1?'':'es'}${d?`, and ${d} draw${d==1?'':'s'}`:''}`}
+const ROSTER=['clepto','tp','ben','hayden','joseph','blake','james','justus'];
 const SEL={pick:LS.get('pick','clepto'),opp:LS.get('opp','tp'),diff:LS.get('diff',1),rounds:LS.get('rounds',3)};
 if(!PROF[SEL.pick])SEL.pick='clepto';if(!PROF[SEL.opp]||SEL.opp===SEL.pick)SEL.opp=ROSTER.find(k=>k!==SEL.pick);
 clepto.prof=PROF[SEL.pick];tp.prof=PROF[SEL.opp];
 // put the right profile + 3D model on each side; stand-in shows only while a model is still loading
 function assignModels(){
-  Object.values(MODELS).forEach(m=>{if(!F.some(f=>f.prof.key===m.key)){m.wrap.setEnabled(false);Object.values(m.groups).forEach(g=>g.stop())}});
+  Object.values(MODELS).forEach(m=>{if(m.npc)return;if(!F.some(f=>f.prof.key===m.key)){m.wrap.setEnabled(false);Object.values(m.groups).forEach(g=>g.stop())}});
   F.forEach(f=>{const m=MODELS[f.prof.key];if(m)m.key=f.prof.key;
     if(f.model!==m){if(f.model&&f.model!==m)f.model.wrap.setEnabled(false);f.model=m||null;
       if(m){m.wrap.parent=f.root;m.wrap.setEnabled(true);m.cur=null;m.lockTo=0;f.atk=MATK}else f.atk=null}
     const stand=!f.model;f.body.getChildMeshes().forEach(x=>{if(x.isVisible!==stand){x.isVisible=stand;stand?sg.addShadowCaster(x):sg.removeShadowCaster(x)}});
     if(f.model)mplay(f,f.act)});
 }
-function setFighters(a,b){if(a===b)b=ROSTER.find(k=>k!==a);F[0].prof=PROF[a];F[1].prof=PROF[b];assignModels();names()}
+function setFighters(a,b){if(a===b)b=ROSTER.find(k=>k!==a);F[0].prof=PROF[a];F[1].prof=PROF[b];ensureModel(a);ensureModel(b);assignModels();names()}
 function setPlayer(key){setFighters(key,SEL.opp===key?ROSTER.find(k=>k!==key):SEL.opp)}
 function names(){F.forEach((f,i)=>{$('n'+i).textContent=f.prof.name;$('t'+i).textContent=f.prof.cls})}
 const UPS=['pow','spd','chin','cardio'],UPN={pow:'Power',spd:'Speed',chin:'Chin',cardio:'Cardio'};
-let CAR=LS.get('career',null);
+let CAR=LS.get('career',null),CARS=LS.get('careers',{});if(CAR&&!CARS[CAR.fighter])CARS[CAR.fighter]=CAR;
+function saveCar(){CARS[CAR.fighter]=CAR;LS.set('careers',CARS);LS.set('career',CAR)}
 function stat(f,k){let v=f.prof.stats[k];if(G.mode==='career'){if(f.isP)v*=1+.05*(CAR.up[k]||0);else v*=1+(LADDER[CAR.step]||LADDER[4]).boost}return v}
 const REACH={sp1:1.8,sp2:1.8,sp3:1.8,jab:1.78,cross:1.72,hook:1.58,upper:1.48,kick:2.05,kick2:1.95,kick3:2.05,elbow:1.36,knee:1.36};
 
@@ -866,7 +973,7 @@ function finish(res,how,when){
     if(res==='win'){const pts=3+(how!=='DEC'?1:0);CAR.w++;if(how!=='DEC')CAR.ko++;CAR.pts+=pts;note=`+${pts} upgrade points.`;
       if(L.title){CAR.champ=true;note='NEW CHAMPION! '+note}CAR.step=Math.min(LADDER.length-1,CAR.step+(L.title?0:1))}
     else{CAR.l++;note='Loss goes on the record. Train up and run it back.'}
-    LS.set('career',CAR);$('again').textContent='CONTINUE';
+    saveCar();$('again').textContent='CONTINUE';
   }else $('again').textContent='REMATCH';
   $('endNote').textContent=note;
   $('end').classList.remove('hide');
@@ -908,6 +1015,43 @@ function startRound(n){
   $('rnd').textContent=`RD ${n} / ${G.maxR}`;if(G.intro>0)return;call(n===G.maxR&&n>1?'FINAL ROUND':`ROUND ${n}`);setTimeout(ding,500);
   say((n===G.maxR&&n>1?'Final round':'Round '+['one','two','three'][n-1])+'. Fight!');
 }
+/* ---------- ring card girl (Ms. Courtney) between rounds ---------- */
+const BRK=6.5,CG={root:new B.TransformNode('cgRoot',scene),hand:null,card:null,cardTex:null,walk:null};
+function npcReady(k){if(k!=='courtney')return;const m=MODELS[k];m.wrap.parent=CG.root;m.wrap.setEnabled(false);
+  CG.walk=m.groups.Walking||m.groups['mx_Walking'];CG.hand=m.wrap.getChildTransformNodes(false).find(n=>/RightHand$/.test(n.name))||null;
+  CG.cardTex=new B.DynamicTexture('cardTex',{width:512,height:340},scene,true);
+  const cm=new B.StandardMaterial('cardM',scene);cm.diffuseTexture=CG.cardTex;cm.emissiveColor=new C3(.42,.42,.42);cm.diffuseColor=new C3(.75,.75,.75);cm.specularColor=new C3(0,0,0);cm.backFaceCulling=false;
+  CG.card=B.MeshBuilder.CreatePlane('card',{width:.5,height:.33,sideOrientation:B.Mesh.DOUBLESIDE},scene);CG.card.material=cm;CG.card.setEnabled(false);CG.card.isPickable=false;try{glow.addExcludedMesh(CG.card)}catch(e){}}
+function drawCard(n){const c=CG.cardTex.getContext(),W=512,H=340;c.fillStyle='#fff';c.fillRect(0,0,W,H);c.fillStyle='#0b0c10';c.fillRect(10,10,W-20,H-20);
+  c.fillStyle='#d0222e';c.fillRect(10,H-70,W-20,60);c.textAlign='center';c.fillStyle='#fff';
+  c.font='bold 64px Anton, Impact, sans-serif';c.fillText('ROUND',W/2,120);c.font='bold 150px Anton, Impact, sans-serif';c.fillText(String(n),W/2,255);
+  c.font='bold 34px Anton, Impact, sans-serif';c.fillText('MOTOR CITY MMA',W/2,H-27);CG.cardTex.update()}
+function wpos(n){const ch=[];for(let x=n;x;x=x.parent)ch.unshift(x);ch.forEach(x=>x.computeWorldMatrix(true));return n.getAbsolutePosition()}
+function startCardGirl(n){const m=MODELS.courtney;if(!m||!CG.card)return false;drawCard(n);CG.t=0;CG.a0=Math.atan2(G.O.z-G.P.z,G.O.x-G.P.x)-Math.PI/2;
+  m.wrap.setEnabled(true);CG.card.setEnabled(true);Object.values(m.groups).forEach(g=>g.stop());if(CG.walk){CG.walk.start(true,1.05,CG.walk.from,CG.walk.to)}
+  $('cgCard').classList.remove('hide');$('cgN').textContent='ROUND '+n;roar(.25,1.6);return true}
+function stopCardGirl(){const m=MODELS.courtney;if(m){m.wrap.setEnabled(false);Object.values(m.groups).forEach(g=>g.stop())}if(CG.card)CG.card.setEnabled(false);$('cgCard').classList.add('hide')}
+function updCardGirl(dt){CG.t+=dt;const k=Math.min(1,CG.t/BRK),a=CG.a0+Math.PI*1.15*k,r=2.55;
+  const pos=new V3(Math.cos(a)*r,0,Math.sin(a)*r),tan=new V3(-Math.sin(a),0,Math.cos(a));CG.root.position.copyFrom(pos);CG.root.rotation.y=Math.atan2(tan.x,tan.z);
+  const out=new V3(Math.cos(a),0,Math.sin(a));
+  if(CG.card){let hp=CG.hand?wpos(CG.hand).clone():pos.add(new V3(0,1.05,0));hp.y=Math.max(hp.y,.75);
+    CG.card.position.copyFrom(hp.add(new V3(0,.24,0)).add(out.scale(.08)));}
+  const ca=a+.62,cp=new V3(Math.cos(ca)*4.5,2.75,Math.sin(ca)*4.5);G.wcam={p:cp,t:pos.add(new V3(0,.95,0))};
+  if(CG.card){const d=cp.subtract(CG.card.position);CG.card.rotation.set(0,Math.atan2(d.x,d.z)+Math.PI,0)}}
+/* ---------- championship belt ---------- */
+const BELT={root:new B.TransformNode('beltRoot',scene),ok:false,load:null};BELT.root.setEnabled(false);
+function ensureBelt(){if(BELT.load)return BELT.load;
+  const getData=()=>new Promise((ok,no)=>{if(window.BELT_GLB)return ok();const sc=document.createElement('script');sc.src='models/belt.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+  return BELT.load=getData().then(()=>{const bin=atob(window.BELT_GLB),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);window.BELT_GLB=null;
+    return B.SceneLoader.ImportMeshAsync('','',u,scene,null,'.glb')}).then(r=>{r.meshes[0].parent=BELT.root;BELT.root.scaling.setAll(.9);
+    r.meshes.forEach(m=>{const mt=m.material;if(mt&&'metallic' in mt){mt.metallic=.55;mt.roughness=.32;mt.environmentIntensity=0;mt.directIntensity=2.2;mt.emissiveColor=new C3(.16,.13,.06)}});
+    try{glow.addExcludedMesh&&r.meshes.forEach(m=>glow.addExcludedMesh(m))}catch(e){}BELT.ok=true}).catch(e=>console.warn('belt',e))}
+function isTitle(){return G.mode==='career'?!!(LADDER[CAR.step]&&LADDER[CAR.step].title):!!(F[0].prof.champ||F[1].prof.champ)}
+function updBelt(){if(!BELT.ok)return;
+  if(G.beltOn){const f=G.beltOn,h=(MODEL_SRC[f.prof.key]?MODEL_SRC[f.prof.key][2]:1)*1.9;BELT.root.setEnabled(true);
+    BELT.root.position.set(f.root.position.x,h+.32+Math.sin(T*3)*.03,f.root.position.z);BELT.root.rotation.set(0,f.ry,0)}
+  else if(G.title&&G.intro>0){BELT.root.setEnabled(true);BELT.root.position.set(0,1.25+Math.sin(T*1.5)*.05,0);BELT.root.rotation.set(0,T*.6,0)}
+  else BELT.root.setEnabled(false)}
 /* ---------- walkouts, tale of the tape ---------- */
 const WALK=3.6,INTRO=WALK*2+6;      // opponent walk, player walk, tale of the tape
 const walkLight=new B.PointLight('wl',new V3(0,3,0),scene);walkLight.intensity=0;walkLight.range=7;
@@ -925,13 +1069,21 @@ function kick(t){const o=AC.createOscillator(),g=AC.createGain();o.frequency.set
 function snare(t){const s=AC.createBufferSource();s.buffer=window.__noise;const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=1500;const g=AC.createGain();g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);s.connect(f).connect(g).connect(AC.destination);s.start(t,Math.random());s.stop(t+.18)}
 function hat(t,v){const s=AC.createBufferSource();s.buffer=window.__noise;const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=7000;const g=AC.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);s.connect(f).connect(g).connect(AC.destination);s.start(t,Math.random());s.stop(t+.06)}
 function bass(t,m,d){const o=AC.createOscillator(),g=AC.createGain();o.type='sawtooth';o.frequency.value=440*Math.pow(2,(m-69)/12);const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=320;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(f).connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.05)}
-function newFight(mode){
-  G.mode=mode||G.mode;
+function fightPair(){return G.mode==='career'?[CAR.fighter,carOpp(Math.min(CAR.step,LADDER.length-1))]:[SEL.pick,SEL.opp]}
+function newFight(mode){G.mode=mode||G.mode;const pr=fightPair(),need=[...pr.map(ensureModel)];
+  if(G.mode==='career'?LADDER[CAR.step]&&LADDER[CAR.step].title:(PROF[pr[0]].champ||PROF[pr[1]].champ))need.push(ensureBelt());
+  if(pr.every(k=>MODELS[k])&&(!need[2]||BELT.ok)){startFight();return}
+  ['end','menu','career','pause','title'].forEach(id=>$(id).classList.add('hide'));
+  $('fload').innerHTML=`<div><div class="fl2">${pr.map((k,i)=>`<div class="${i?'b':'r'}"><img src="img/fighters/${k}.webp" alt=""><b>${PROF[k].name}</b></div>`).join('<i>VS</i>')}</div><span>LOADING FIGHTERS…</span></div>`;
+  menuing(true);$('fload').classList.remove('hide');
+  Promise.all(need).then(()=>{$('fload').classList.add('hide');startFight()}).catch(e=>{console.warn(e);$('fload').classList.add('hide');startFight()})}
+function startFight(){menuing(false);
   if(G.mode==='career'){setFighters(CAR.fighter,carOpp(Math.min(CAR.step,LADDER.length-1)));G.level=LADDER[CAR.step].diff;G.maxR=LADDER[CAR.step].title?3:LADDER[CAR.step].rounds}
   else{setFighters(SEL.pick,SEL.opp);G.level=SEL.diff;G.maxR=SEL.rounds}
   F.forEach(f=>{f.hp=100;f.fall=0;f.hitT=0;f.combo=0;f.sp=0;f.walk=0;if(f.model){f.model.lockTo=0;f.model.cur=null}});
+  G.title=isTitle();G.beltOn=null;G.brk=0;stopCardGirl();trimModels();if(G.maxR>1)ensureModel('courtney');
   G.over=false;G.on=true;G.paused=false;G.diff=0;G.stats={thrown:0,landed:0,td:0,kd:0,best:0,miss:0};resetPos();G.phase='';
-  ['end','menu','career','pause'].forEach(id=>$(id).classList.add('hide'));
+  ['end','menu','career','pause','title'].forEach(id=>$(id).classList.add('hide'));
   G.intro=INTRO;startRound(1);G.pause=99;$('pad').classList.add('hide');$('pbtn').classList.add('hide');
 }
 function introPhase(){const e=INTRO-G.intro;return e<WALK?'o':e<WALK*2?'p':'tape'}
@@ -941,7 +1093,7 @@ function enterPhase(ph){
     if(f.model&&CL.walk){f.model.lockTo=performance.now()+WALK*1000;f.model.cur=null;mclip(f,CL.walk)}
     walkLight.diffuse=f===F[1]?new C3(.3,.55,1):new C3(1,.25,.25);walkLight.intensity=1.6;smoke.emitRate=90;
     startBeat(f.prof.bpm||90,f===F[1]);
-    say((f===F[1]?'Introducing':'And his opponent')+'. Fighting out of Port Huron, Michigan. '+(f.prof.champ?'The Motor City M M A lightweight champion of the world. ':'')+f.prof.name+'!');roar(.3,2.5)}
+    say((f===F[1]?'Introducing':'And his opponent')+'. Fighting out of Port Huron, Michigan. '+(f.prof.rec?'Holding a record of '+recSay(f.prof.rec)+'. ':'')+(f.prof.champ?'The Motor City M M A '+f.prof.cls.toLowerCase()+' champion. ':'')+f.prof.name+'!');roar(.3,2.5)}
   if(ph==='tape'){walkLight.intensity=0;smoke.emitRate=0;stopBeat();$('icard').classList.add('hide');showTape();
     F.forEach(f=>{f.walk=0;if(f.model){f.model.lockTo=performance.now()+6000;f.model.cur=null;mclip(f,clipFor(f,'taunt'))}});say('This is the tale of the tape')}
 }
@@ -949,21 +1101,25 @@ function showTape(){const L=F[0].prof,R=F[1].prof;
   const row=(lab,a,b)=>`<div class="row"><span class="L">${a}</span><em>${lab}</em><span class="R">${b}</span></div>`;
   const bar=(f,k)=>`<span class="bar2"><u style="width:${Math.round(stat(f,k)/1.35*100)}%"></u></span>`;
   $('tape').innerHTML=`<div class="tt"><img src="img/mcmma.png" alt="Motor City MMA" class="logo"><h2>TALE OF THE TAPE</h2>
-  <div class="names"><div class="r"><small>${L.nick}</small><b>${L.name}</b></div><i>VS</i><div class="bl"><small>${R.nick}</small><b>${R.name}</b></div></div>
-  ${row('Height',L.h,R.h)}${row('Weight',L.wt,R.wt)}${row('Division',L.cls,R.cls)}${row('Hometown',L.from,R.from)}${row('Style',L.style,R.style)}
+  <div class="names"><div class="r"><small>${L.champ?'CHAMPION':L.nick||L.cls}</small><b>${L.name}</b></div><i>VS</i><div class="bl"><small>${R.champ?'CHAMPION':R.nick||R.cls}</small><b>${R.name}</b></div></div>
+  ${row('Record',L.rec||'—',R.rec||'—')}${row('Height',L.h,R.h)}${row('Weight',L.wt,R.wt)}${row('Division',L.cls,R.cls)}${row('Hometown',L.from,R.from)}${row('Style',L.style,R.style)}
   ${UPS.map(k=>`<div class="row"><span class="L">${bar(F[0],k)}</span><em>${UPN[k]}</em><span class="R">${bar(F[1],k)}</span></div>`).join('')}
   ${G.mode==='career'?`<div class="row"><span class="L"></span><em>${LADDER[CAR.step].name}</em><span class="R"></span></div>`:''}
   <div class="go2">TAP TO FIGHT</div></div>`;
   $('tape').classList.remove('hide')}
 $('tape').addEventListener('pointerdown',e=>{e.stopPropagation();endIntro()});
+addEventListener('pointerdown',()=>{if(G.brk>.4&&!G.paused)G.brk=.4},true);
 function skipIntro(){if(G.phase!=='tape'){G.intro=INTRO-WALK*2-.01;enterPhase('tape')}else endIntro()}
 function showCard(f){const c=$('icard');c.classList.remove('hide','blue');void c.offsetWidth;if(f===F[1])c.classList.add('blue');
-  $('icTop').textContent=f.isP?'YOUR FIGHTER':'OPPONENT';$('icName').textContent=f.prof.name;$('icInfo').textContent=`${f.prof.nick} · ${f.prof.h} · ${f.prof.wt} · ${f.prof.cls}`}
+  $('icTop').textContent=f.isP?'YOUR FIGHTER':'OPPONENT';$('icName').textContent=f.prof.name;$('icInfo').textContent=[f.prof.nick,f.prof.rec&&('Record '+f.prof.rec),f.prof.h,f.prof.wt,f.prof.cls].filter(Boolean).join(' · ')}
 function endIntro(){if(G.intro<=0)return;G.intro=0;G.phase='';stopBeat();walkLight.intensity=0;smoke.emitRate=0;$('icard').classList.add('hide');$('tape').classList.add('hide');F.forEach(f=>f.walk=0);
   G.pause=1.2;$('pad').classList.remove('hide');$('pbtn').classList.remove('hide');F.forEach(f=>{if(f.model){f.model.lockTo=0;f.model.cur=null;mplay(f,f.act)}});call(`ROUND 1`);ding();say('Round one. Fight!')}
 function roundOver(){
   ding();
-  if(G.round<G.maxR){G.diff++;startRound(G.round+1);return}
+  if(G.round<G.maxR){G.diff++;const n=G.round+1;
+    if(MODELS.courtney&&CG.card){G.brk=BRK;G.brkN=n;G.pause=99;prompt(null);G.ground=null;G.sub=null;resetPos();F.forEach(f=>{f.mv=null;setAct(f,'idle')});
+      $('pad').classList.add('hide');call('END OF ROUND '+G.round);startCardGirl(n);return}
+    startRound(n);return}
   G.on=false;G.over=true;
   const d=F[0].hp-F[1].hp;call('TIME!');if(d>=3)mwin(F[0]);else if(d<=-3)mwin(F[1]);
   setTimeout(()=>finish(Math.abs(d)<3?'draw':d>0?'win':'lose','DEC'),1600);
@@ -976,41 +1132,69 @@ const LADDER=[
   {name:'Co-main event',card:'Fight Night co-main',diff:1,boost:.05,rounds:3},
   {name:'Main event',card:'Fight Night main event',diff:1,boost:.1,rounds:3},
   {name:'Title fight',card:'Championship · 3 rounds',diff:2,boost:.15,rounds:3,title:true}];
-function carOpp(step){const P=CAR.fighter,others=ROSTER.filter(k=>k!==P);
-  if(LADDER[step]&&LADDER[step].title){const c=others.find(k=>PROF[k].champ);if(c)return c}
-  const pool=others.filter(k=>!PROF[k].champ);return (pool.length?pool:others)[step%(pool.length||others.length)]}
-function newCareer(k){CAR={fighter:k,w:0,l:0,ko:0,step:0,pts:2,up:{pow:0,spd:0,chin:0,cardio:0},champ:false};LS.set('career',CAR)}
+// opponents come from the nearest weights; the title fight is against your division's champion (or for the vacant belt)
+function carOpp(step){const P=CAR.fighter,d=k=>Math.abs(lbs(k)-lbs(P))+(PROF[k].cls===PROF[P].cls?0:8),others=ROSTER.filter(k=>k!==P).sort((a,b)=>d(a)-d(b));
+  const champ=others.find(k=>PROF[k].champ&&PROF[k].cls===PROF[P].cls);
+  if(LADDER[step]&&LADDER[step].title&&champ)return champ;
+  const open=others.filter(k=>!PROF[k].champ),near=open.filter(k=>Math.abs(lbs(k)-lbs(P))<=35),pool=near.length>=2?near:open.slice(0,4);
+  if(LADDER[step]&&LADDER[step].title)return pool[0];return pool[step%pool.length]}
+function newCareer(k){CAR={fighter:k,w:0,l:0,ko:0,step:0,pts:2,up:{pow:0,spd:0,chin:0,cardio:0},champ:false};saveCar()}
 function showCareer(){
-  if(!CAR||CAR.fighter!==SEL.pick&&CAR.w+CAR.l===0)newCareer(SEL.pick);
+  if(!CAR||CAR.fighter!==SEL.pick){if(CARS[SEL.pick])CAR=CARS[SEL.pick];else newCareer(SEL.pick)}
   const P=PROF[CAR.fighter];
   $('carName').textContent=P.name;$('carRec').textContent=`Record ${CAR.w}-${CAR.l} · ${CAR.ko} finishes`;
-  $('carBelt').innerHTML=CAR.champ?'<span class="belt">MOTOR CITY CHAMPION</span>':'';
+  $('carBelt').innerHTML=CAR.champ?`<span class="belt">MOTOR CITY ${P.cls.toUpperCase()} CHAMPION</span>`:`<span class="where">${P.cls} · ${P.wt}${P.rec?' · real record '+P.rec:''}</span>`;
   $('ladder').innerHTML=LADDER.map((L,i)=>`<div class="${i<CAR.step||(CAR.champ&&L.title)?'done':i===CAR.step?'next':''}"><b>${i+1}</b><span><b>${L.name}</b><br><small>vs ${PROF[carOpp(i)].name} · ${L.card} · ${['Easy','Normal','Hard'][L.diff]}</small></span><small>${i<CAR.step||(CAR.champ&&L.title)?'WON':i===CAR.step?'NEXT':''}</small></div>`).join('');
   $('ptsL').textContent=`Upgrade points: ${CAR.pts}`;
   $('ups').innerHTML=UPS.map(k=>`<div><b>${UPN[k]}</b><span class="pips">${[0,1,2,3,4].map(i=>`<i class="${i<CAR.up[k]?'on':''}"></i>`).join('')}</span><button data-k="${k}" ${CAR.pts<1||CAR.up[k]>=5?'disabled':''} aria-label="Upgrade ${UPN[k]}">+</button></div>`).join('');
-  $('ups').querySelectorAll('button').forEach(b=>b.onclick=()=>{CAR.pts--;CAR.up[b.dataset.k]++;LS.set('career',CAR);showCareer()});
+  $('ups').querySelectorAll('button').forEach(b=>b.onclick=()=>{CAR.pts--;CAR.up[b.dataset.k]++;saveCar();showCareer()});
   $('carFight').textContent=CAR.champ?'DEFEND THE BELT':'FIGHT: '+LADDER[CAR.step].name.toUpperCase();
-  ['menu','end'].forEach(id=>$(id).classList.add('hide'));$('career').classList.remove('hide');
+  menuing(true);['menu','end','title'].forEach(id=>$(id).classList.add('hide'));$('career').classList.remove('hide');
 }
-$('careerBtn').onclick=()=>{initAudio();showCareer()};
-$('carBack').onclick=()=>{$('career').classList.add('hide');showMenu()};
+$('carBack').onclick=()=>{$('career').classList.add('hide');showTitle()};
 $('carFight').onclick=()=>{initAudio();newFight('career')};
-$('carReset').onclick=()=>{newCareer(SEL.pick);showCareer()};
+$('carReset').onclick=()=>{newCareer(CAR.fighter);showCareer()};
 
 /* ---------- menu ---------- */
-function showMenu(){
-  ['end','career','pause'].forEach(id=>$(id).classList.add('hide'));$('pad').classList.add('hide');$('pbtn').classList.add('hide');
-  G.on=false;G.paused=false;
+const DSHORT={Flyweight:'FLY',Bantamweight:'BANTAM',Featherweight:'FEATHER',Lightweight:'LIGHT',Welterweight:'WELTER',Middleweight:'MIDDLE',Heavyweight:'HEAVY'};
+SEL.slot='pick';SEL.div='ALL';G.selMode='quick';
+const portrait=k=>`img/fighters/${k}.webp`;
+function menuing(on){document.body.classList.toggle('menuing',on)}
+function showTitle(){menuing(true);['end','career','pause','menu'].forEach(id=>$(id).classList.add('hide'));$('pad').classList.add('hide');$('pbtn').classList.add('hide');
+  G.on=false;G.paused=false;G.beltOn=null;G.brk=0;stopCardGirl();$('title').classList.remove('hide')}
+function showMenu(mode){menuing(true);if(mode){G.selMode=mode;SEL.slot='pick'}
+  const car=G.selMode==='career';if(car)SEL.slot='pick';
+  ['end','career','pause','title'].forEach(id=>$(id).classList.add('hide'));$('pad').classList.add('hide');$('pbtn').classList.add('hide');
+  G.on=false;G.paused=false;G.beltOn=null;G.brk=0;stopCardGirl();
   if(SEL.opp===SEL.pick){SEL.opp=ROSTER.find(k=>k!==SEL.pick);LS.set('opp',SEL.opp)}
-  const card=(k,sel,blue,dis)=>{const p=PROF[k];return `<button class="fc ${blue?'blue':''}" data-k="${k}" aria-pressed="${sel===k}" ${dis?'disabled':''}>${p.champ?'<em class="cb">CHAMP</em>':''}<b>${p.name}</b><span>${p.h} · ${p.wt} · ${p.cls}</span><span class="sbars">${UPS.map(s=>`${UPN[s]}<i><u style="width:${Math.round(p.stats[s]/1.3*100)}%"></u></i>`).join('')}</span></button>`};
-  $('pick').innerHTML=ROSTER.map(k=>card(k,SEL.pick,false)).join('');
-  $('opp').innerHTML=ROSTER.map(k=>card(k,SEL.opp,true,k===SEL.pick)).join('');
-  $('pick').querySelectorAll('button').forEach(b=>b.onclick=()=>{SEL.pick=b.dataset.k;LS.set('pick',SEL.pick);setFighters(SEL.pick,SEL.opp);showMenu()});
-  $('opp').querySelectorAll('button').forEach(b=>b.onclick=()=>{SEL.opp=b.dataset.k;LS.set('opp',SEL.opp);setFighters(SEL.pick,SEL.opp);showMenu()});
+  const cur=SEL[SEL.slot],blue=SEL.slot==='opp',P=PROF[cur];
+  $('selH').textContent=car?'CAREER · CHOOSE YOUR FIGHTER':blue?'CHOOSE YOUR OPPONENT':'CHOOSE YOUR FIGHTER';
+  const slot=(sl,lab)=>{const k=SEL[sl];return `<button class="slot ${sl==='opp'?'blue':''}" data-s="${sl}" aria-pressed="${SEL.slot===sl}"><img src="${portrait(k)}" alt=""><span><small>${lab}</small>${PROF[k].name}</span></button>`};
+  $('slots').innerHTML=slot('pick','YOU')+(car?'':slot('opp','OPPONENT'));
+  const divs=DIVS.filter(d=>ROSTER.some(k=>PROF[k].cls===d));
+  $('divs').innerHTML=['ALL',...divs].map(d=>`<button data-d="${d}" aria-pressed="${SEL.div===d}">${d==='ALL'?'ALL':DSHORT[d]}</button>`).join('');
+  const list=ROSTER.filter(k=>SEL.div==='ALL'||PROF[k].cls===SEL.div).sort((a,b)=>lbs(a)-lbs(b));
+  $('grid').innerHTML=list.map(k=>{const q=PROF[k],tag=k===SEL.pick?'<em class="tag">YOU</em>':(!car&&k===SEL.opp)?'<em class="tag b">OPP</em>':'';
+    return `<button class="tile ${blue?'blue':''}" data-k="${k}" aria-pressed="${k===cur}">${tag}${q.champ?'<em class="cb2">CHAMP</em>':''}<img src="${portrait(k)}" alt="" loading="lazy"><b>${q.name}</b><small>${q.rec||'—'} · ${DSHORT[q.cls]||q.cls}</small></button>`}).join('');
+  $('hero').className='hero'+(blue?' blue':'');
+  $('hero').innerHTML=`${P.champ?'<em class="cb">'+P.cls.toUpperCase()+' CHAMPION</em>':''}<img src="${portrait(cur)}" alt=""><b class="nm">${P.name}</b>
+    <div class="rec"><em>RECORD</em>${P.rec||'—'}</div><div class="meta">${[P.nick,P.cls,P.h,P.wt,P.style].filter(Boolean).join(' · ')}</div>
+    <span class="sbars">${UPS.map(s2=>`${UPN[s2]}<i><u style="width:${Math.round(P.stats[s2]/1.3*100)}%"></u></i>`).join('')}</span>`;
+  $('qopts').style.display=car?'none':'';
+  const cr=CARS[SEL.pick];$('start').textContent=car?(cr&&cr.w+cr.l?'CONTINUE CAREER':'START CAREER'):'FIGHT';
+  $('slots').querySelectorAll('button').forEach(b=>b.onclick=()=>{SEL.slot=b.dataset.s;showMenu()});
+  $('divs').querySelectorAll('button').forEach(b=>b.onclick=()=>{SEL.div=b.dataset.d;showMenu()});
+  $('grid').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,o=SEL.slot==='pick'?'opp':'pick';
+    if(!car&&SEL[o]===k){SEL[o]=SEL[SEL.slot];LS.set(o,SEL[o])}
+    SEL[SEL.slot]=k;LS.set(SEL.slot,k);if(!car&&SEL.slot==='pick'&&b.getAttribute('aria-pressed')==='true')SEL.slot='opp';
+    setFighters(SEL.pick,SEL.opp);showMenu()});
   [['diff','diff'],['rnds','rounds']].forEach(([id,k])=>$(id).querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',String(+b.dataset.v===SEL[k]));b.onclick=()=>{SEL[k]=+b.dataset.v;LS.set(k,SEL[k]);showMenu()}}));
   $('menu').classList.remove('hide');
 }
-$('start').onclick=()=>{initAudio();newFight('quick')};
+$('tQuick').onclick=()=>{initAudio();showMenu('quick')};
+$('tCareer').onclick=()=>{initAudio();showMenu('career')};
+$('selBack').onclick=()=>showTitle();
+$('start').onclick=()=>{initAudio();if(G.selMode==='career')showCareer();else newFight('quick')};
 $('again').onclick=()=>{initAudio();if(G.mode==='career')showCareer();else newFight()};
 $('endMenu').onclick=()=>showMenu();
 
@@ -1086,7 +1270,8 @@ const tmp=new V3();
 function rot(x,y,z){const s=Math.sin(G.ang),c=Math.cos(G.ang);return new V3(x*c+z*s,y,-x*s+z*c)}
 function step(dt){
   T+=dt;
-  if(G.intro>0){G.intro-=dt;if(G.intro<=0)endIntro();else{const ph=introPhase();if(ph!==G.phase)enterPhase(ph)}}
+  if(G.intro>0){if(G.intro-dt<=0)endIntro();else{G.intro-=dt;const ph=introPhase();if(ph!==G.phase)enterPhase(ph)}}
+  if(G.brk>0){G.brk-=dt;if(G.brk<=0){stopCardGirl();$('pad').classList.remove('hide');startRound(G.brkN)}}
   if(G.on){
     if(G.pause>0&&G.intro<=0)G.pause-=dt;
     else if(live()&&!G.ground){G.clock-=dt;if(G.clock<=0){G.clock=0;roundOver()}}
@@ -1133,10 +1318,11 @@ function step(dt){
   // positions around the cage
   const d=rot(0,0,1);
   F[0].base.copyFrom(G.P);F[1].base.copyFrom(G.O);F[0].ry=G.ang;F[1].ry=G.ang+Math.PI;
-  G.wcam=null;
+  G.wcam=null;if(G.brk>0)updCardGirl(dt);updBelt();
   if(G.intro>0&&G.phase!=='tape'){const e=INTRO-G.intro;F.forEach((f,i)=>{const D=DOORS[i===0?5:1],st=i===1?0:WALK,k=Math.max(0,Math.min(1,(e-st)/(WALK*.85)));
     const dir=new V3(Math.cos(D.am),0,Math.sin(D.am)),out=dir.scale(6.0),inn=dir.scale(3.5),fin=f.base.clone();
     let pos,tdir;if(k<.55){pos=V3.Lerp(out,inn,k/.55);tdir=inn.subtract(out)}else{const q=(k-.55)/.45,qq=1-Math.pow(1-q,2);pos=V3.Lerp(inn,fin,qq);tdir=fin.subtract(inn)}
+    {const r=Math.hypot(pos.x,pos.z);pos.y=r>STEP_R0?-.7*Math.min(1,(r-STEP_R0)/STEP_D):0}
     f.base.copyFrom(pos);if(k<1&&k>0){f.ry=Math.atan2(tdir.x,tdir.z)}else if(k<=0){f.ry=Math.atan2(-dir.x,-dir.z)}
     D.open+=(((k>0&&k<.8)?1:0)-D.open)*Math.min(1,dt*4);D.pv.rotation.y=D.base+1.7*D.open;
     if(f.walk&&k>=1){f.walk=0;if(f.model){f.model.lockTo=performance.now()+600;f.model.cur=null;mclip(f,clipFor(f,'taunt'))}}
@@ -1158,7 +1344,7 @@ function step(dt){
   // camera
   const mid=F[0].base.add(F[1].base).scale(.5);let cp,ct;
   if(G.intro>0&&G.phase==='tape'){const a=T*.12;cp=mid.add(rot(3.4*Math.cos(a)*.3+2.9,1.5,Math.sin(a)*.6));ct=mid.add(new V3(0,1.25,0))}
-  else if(G.intro>0&&G.wcam){cp=G.wcam.p;ct=G.wcam.t}
+  else if((G.intro>0||G.brk>0)&&G.wcam){cp=G.wcam.p;ct=G.wcam.t}
   else if(G.over&&(F[0].act==='down'||F[1].act==='down'||F[0].act==='gbot'||F[1].act==='gbot'||G.slow>0)){const a=-.3+(T-(G.koT||T))*.22;cp=mid.add(rot(Math.cos(a)*2.8,1.5,Math.sin(a)*2.8));ct=mid.add(new V3(0,.7,0))}
   else if(G.ground){cp=mid.add(rot(1.9,2.1,-.6));ct=mid.add(rot(0,.3,.7))}
   else{const pp=F[0].base;cp=pp.add(rot(.95,2.05,-2.3+Math.max(0,G.gap-1.44)*.4));ct=mid.add(rot(0,1.4,.1))}
@@ -1169,7 +1355,7 @@ function step(dt){
   flashes.forEach(f=>{if(f.isEnabled()){f.life-=dt;if(f.life<=0)f.setEnabled(false)}else if(Math.random()<dt*(G.ground||G.over||G.intro>0?3:.7)){const a=Math.random()*Math.PI*2,r=8+Math.random()*7;f.position.set(Math.cos(a)*r,.2+Math.random()*3.5,Math.sin(a)*r);f.life=.06;f.setEnabled(true)}});
   hud();
 }
-window.__step=step;window.__G=G;window.__F=F;window.__act=act;window.__newFight=newFight;
+window.__M=MODELS;window.__CG=CG;window.__BELT=BELT;window.__SEL=SEL;window.__step=step;window.__G=G;window.__F=F;window.__act=act;window.__newFight=newFight;
 let last=performance.now();
 engine.runRenderLoop(()=>{const now=performance.now();let dt=Math.min(.05,(now-last)/1000);last=now;
   let ts=1;if(G.paused)ts=0;else if(G.hitstop>0){G.hitstop-=dt;ts=.05}else if(G.slow>0){G.slow-=dt;ts=.3}
@@ -1178,7 +1364,7 @@ engine.runRenderLoop(()=>{const now=performance.now();let dt=Math.min(.05,(now-l
 function fit(){engine.resize();const portrait=innerHeight>innerWidth;cam.fovMode=portrait?B.Camera.FOVMODE_HORIZONTAL_FIXED:B.Camera.FOVMODE_VERTICAL_FIXED;cam.fov=portrait?1.05:.92}
 addEventListener('resize',fit);fit();
 names();
-scene.executeWhenReady(()=>{$('load').classList.add('hide');showMenu()});
+scene.executeWhenReady(()=>{$('load').classList.add('hide');showTitle()});
 hud();
 }
 </script>

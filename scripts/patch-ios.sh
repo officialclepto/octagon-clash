@@ -14,3 +14,6 @@ $PB -c "Add :UIRequiresFullScreen bool true" "$P"
 $PB -c "Delete :UIStatusBarHidden" "$P" 2>/dev/null || true
 $PB -c "Add :UIStatusBarHidden bool true" "$P"
 echo "Patched $P"
+# App icon (1024 square, no alpha)
+cp icons/ios/AppIcon-512@2x.png ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
+echo "Icon copied"

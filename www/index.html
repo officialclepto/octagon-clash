@@ -295,7 +295,7 @@ const apron=B.MeshBuilder.CreateCylinder('apron',{diameter:R*2+.9,height:.7,tess
 const trim=B.MeshBuilder.CreateTorus('trim',{diameter:R*2+.5,thickness:.06,tessellation:8},scene);trim.position.y=-.05;trim.material=mat('#e3202f',.2,'#5a0a10');
 const ground=B.MeshBuilder.CreateGround('g',{width:60,height:60},scene);ground.position.y=-.7;ground.material=mat('#0b0b0f');
 
-const fenceTex=texCanvas(256,(x,s)=>{x.clearRect(0,0,s,s);x.strokeStyle='rgba(30,32,38,.95)';x.lineWidth=3;const g=32;for(let i=-s;i<s*2;i+=g){x.beginPath();x.moveTo(i,0);x.lineTo(i+s,s);x.stroke();x.beginPath();x.moveTo(i,s);x.lineTo(i+s,0);x.stroke()}});
+const fenceTex=texCanvas(256,(x,s)=>{x.clearRect(0,0,s,s);x.strokeStyle='rgba(150,156,168,.9)';x.lineWidth=2.5;const g=32;for(let i=-s;i<s*2;i+=g){x.beginPath();x.moveTo(i,0);x.lineTo(i+s,s);x.stroke();x.beginPath();x.moveTo(i,s);x.lineTo(i+s,0);x.stroke()}});
 fenceTex.hasAlpha=true;fenceTex.uScale=5;fenceTex.vScale=3;fenceTex.wrapU=fenceTex.wrapV=1;
 const fenceM=new B.StandardMaterial('fence',scene);fenceM.diffuseTexture=fenceTex;fenceM.useAlphaFromDiffuseTexture=true;fenceM.backFaceCulling=false;fenceM.specularColor=new C3(.3,.3,.3);
 const postM=mat('#0e0e12',.25),padM=mat('#c81c2a',.15);
@@ -336,6 +336,47 @@ const rig=B.MeshBuilder.CreateTorus('rig',{diameter:7,thickness:.12,tessellation
 for(let i=0;i<8;i++){const a=i*Math.PI/4,l=B.MeshBuilder.CreateBox('lamp',{width:.4,height:.12,depth:.4},scene);l.position.set(Math.cos(a)*3.5,6.1,Math.sin(a)*3.5);l.material=mat('#fffbe8',0,'#fff6d8')}
 const banTex=texCanvas(1024,(x,s)=>{x.fillStyle='#0d0e12';x.fillRect(0,0,s,s);x.fillStyle='#e3202f';x.fillRect(0,s*.36,s,s*.28);x.fillStyle='#fff';x.textAlign='center';x.font='bold 150px Impact, Anton, sans-serif';x.fillText('FIGHT NIGHT',s/2,s*.58);x.font='bold 60px Impact, Anton, sans-serif';x.fillStyle='#c9ced8';x.fillText('PORT HURON · MICHIGAN',s/2,s*.8)});
 const ban=B.MeshBuilder.CreatePlane('ban',{width:9,height:9},scene);ban.position.set(0,7.2,15);const bm=new B.StandardMaterial('bm',scene);bm.diffuseTexture=banTex;bm.emissiveColor=new C3(.55,.55,.55);ban.material=bm;ban.scaling.y=.32;
+/* ---------- HD look: dark arena, bright cage ---------- */
+fan.setEnabled(false);heads.setEnabled(false);
+scene.onNewMaterialAddedObservable.add(m=>{m.maxSimultaneousLights=8});scene.materials.forEach(m=>m.maxSimultaneousLights=8);
+hemi.intensity=.28;key.intensity=2.1;key.angle=1.15;rim.intensity=.75;
+const rimRed=new B.PointLight('rimRed',new V3(-4.6,2.6,-1.6),scene);rimRed.diffuse=new C3(1,.22,.22);rimRed.intensity=.55;rimRed.range=9;rimRed.specular=new C3(.6,.2,.2);
+const rimBlue=new B.PointLight('rimBlue',new V3(4.6,2.6,1.6),scene);rimBlue.diffuse=new C3(.3,.55,1);rimBlue.intensity=.55;rimBlue.range=9;rimBlue.specular=new C3(.2,.35,.7);
+// crowd: a dim sloped sea of silhouettes following the seating tiers
+const crowdTex=new B.Texture('img/crowd_lathe.png',scene);crowdTex.uScale=1.7;crowdTex.vScale=4.5;crowdTex.wrapU=1;crowdTex.wrapV=1;
+const crowdM=new B.StandardMaterial('crowdM',scene);crowdM.diffuseTexture=crowdTex;crowdM.emissiveTexture=crowdTex;crowdM.emissiveColor=new C3(2.6,2.6,2.75);crowdM.disableLighting=true;crowdM.backFaceCulling=false;
+const crowdS=B.MeshBuilder.CreateLathe('crowd',{shape:[new V3(7.95,-.25,0),new V3(16.4,3.75,0)],tessellation:72,sideOrientation:B.Mesh.DOUBLESIDE},scene);crowdS.material=crowdM;crowdS.position.y=.85;crowdM.emissiveColor=new C3(.55,.55,.6);
+// barricade banners around the floor
+const banRingTex=new B.Texture('img/banner.png',scene);banRingTex.uScale=7;banRingTex.wrapU=1;
+const banRingM=new B.StandardMaterial('banRingM',scene);banRingM.diffuseTexture=banRingTex;banRingM.emissiveTexture=banRingTex;banRingM.emissiveColor=new C3(.5,.5,.5);banRingM.disableLighting=true;
+const banRing=B.MeshBuilder.CreateCylinder('banRing',{diameter:14.6,height:.85,tessellation:64,cap:B.Mesh.NO_CAP,sideOrientation:B.Mesh.BACKSIDE},scene);banRing.position.y=-.27;banRing.material=banRingM;
+// cage pads with the logo
+const padTex=new B.Texture('img/postpad.png',scene);padTex.uScale=-1;const padTexM=new B.StandardMaterial('padTexM',scene);padTexM.diffuseTexture=padTex;padTexM.specularColor=new C3(.25,.25,.25);
+scene.meshes.forEach(m=>{if(m.name==='pad')m.material=padTexM});
+// light beams from the rig (cheap additive cones)
+const beamM=new B.StandardMaterial('beamM',scene);beamM.disableLighting=true;beamM.emissiveColor=new C3(1,.93,.8);beamM.alpha=.016;beamM.alphaMode=B.Engine.ALPHA_ADD;beamM.backFaceCulling=false;beamM.disableDepthWrite=true;
+const beams=[];for(let i=0;i<8;i++){const a=i*Math.PI/4,b=B.MeshBuilder.CreateCylinder('beam',{diameterTop:.3,diameterBottom:1.5,height:6.1,tessellation:16,cap:B.Mesh.NO_CAP},scene);
+  const top=new V3(Math.cos(a)*3.5,6.05,Math.sin(a)*3.5),bot=new V3(Math.cos(a)*3.3,0,Math.sin(a)*3.3),mid=top.add(bot).scale(.5);
+  b.position.copyFrom(mid);const dir=top.subtract(bot).normalize();const ax=V3.Cross(V3.Up(),dir);const ang=Math.acos(V3.Dot(V3.Up(),dir));if(ax.length()>1e-4)b.rotationQuaternion=B.Quaternion.RotationAxis(ax.normalize(),ang);
+  b.material=beamM;b.isPickable=false;beams.push(b)}
+// glow + post-processing (toggle: pause menu > HD graphics)
+const glow=new B.GlowLayer('glow',scene,{mainTextureRatio:.5,blurKernelSize:32});glow.intensity=.75;
+[ban,banRing,crowdS,...beams].forEach(m=>glow.addExcludedMesh(m));
+let pipe=null;
+function setFX(on){
+  if(on&&!pipe){
+    const hdr=!!(engine.getCaps().textureHalfFloatRender||engine.getCaps().textureFloatRender);
+    pipe=new B.DefaultRenderingPipeline('hd',hdr,scene,[cam]);
+    if(engine.webGLVersion>1)pipe.samples=4;else pipe.fxaaEnabled=true;
+    pipe.bloomEnabled=true;pipe.bloomThreshold=.78;pipe.bloomWeight=.32;pipe.bloomKernel=48;pipe.bloomScale=.5;
+    pipe.sharpenEnabled=true;pipe.sharpen.edgeAmount=.22;
+    pipe.imageProcessingEnabled=true;const ip=pipe.imageProcessing;
+    ip.toneMappingEnabled=true;ip.toneMappingType=B.ImageProcessingConfiguration.TONEMAPPING_ACES;ip.exposure=1.25;ip.contrast=1.18;
+    ip.vignetteEnabled=true;ip.vignetteWeight=2.4;ip.vignetteStretch=.4;ip.vignetteColor=new B.Color4(0,0,0,0);ip.vignetteCameraFov=cam.fov;
+  }else if(!on&&pipe){pipe.dispose();pipe=null}
+  glow.isEnabled=on;beams.forEach(b=>b.setEnabled(on));
+}
+window.__setFX=setFX;
 /* Motor City MMA logo on the mat, banner and cage pads */
 const logoImg=new Image();logoImg.onload=()=>{try{
   const x=matTex.getContext(),S=1024,c=S/2;x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.translate(c,c);
@@ -646,9 +687,9 @@ function ding(){if(!AC)return;try{const t=AC.currentTime;[880,1320,2210].forEach
 function roar(v=.25,len=1.5){if(!crowdG)return;const t=AC.currentTime;crowdG.gain.cancelScheduledValues(t);crowdG.gain.setValueAtTime(crowdG.gain.value,t);crowdG.gain.linearRampToValueAtTime(v,t+.12);crowdG.gain.linearRampToValueAtTime(.05,t+len)}
 
 /* ---------- extra audio ---------- */
-const SET={sound:true,vib:true,voice:true};
+const SET={sound:true,vib:true,voice:true,fx:true};
 const LS={get(k,d){try{const v=localStorage.getItem('octa_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('octa_'+k,JSON.stringify(v))}catch(e){}}};
-Object.assign(SET,LS.get('set',{}));
+Object.assign(SET,LS.get('set',{}));try{setFX(SET.fx!==false)}catch(e){console.warn('fx',e)}
 function whoosh(){if(!AC||!SET.sound)return;try{const t=AC.currentTime,s=AC.createBufferSource();s.buffer=window.__noise;const f=AC.createBiquadFilter();f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(500,t);f.frequency.exponentialRampToValueAtTime(2400,t+.12);const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.04);g.gain.exponentialRampToValueAtTime(.001,t+.16);s.connect(f).connect(g).connect(AC.destination);s.start(t,Math.random());s.stop(t+.2)}catch(e){}}
 function ooh(){if(!AC||!SET.sound)return;try{const t=AC.currentTime,s=AC.createBufferSource();s.buffer=window.__noise;const f=AC.createBiquadFilter();f.type='bandpass';f.Q.value=3;f.frequency.setValueAtTime(380,t);f.frequency.linearRampToValueAtTime(620,t+.5);f.frequency.linearRampToValueAtTime(420,t+1.1);const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.15);g.gain.exponentialRampToValueAtTime(.001,t+1.2);s.connect(f).connect(g).connect(AC.destination);s.start(t,Math.random());s.stop(t+1.3)}catch(e){}}
 function say(txt){if(!SET.voice||!SET.sound)return;try{const u=new SpeechSynthesisUtterance(txt);u.rate=.88;u.pitch=.55;u.volume=1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
@@ -974,8 +1015,8 @@ $('again').onclick=()=>{initAudio();if(G.mode==='career')showCareer();else newFi
 $('endMenu').onclick=()=>showMenu();
 
 /* ---------- pause ---------- */
-function drawToggles(){$('toggles').innerHTML=[['sound','Sound'],['voice','Announcer voice'],['vib','Vibration']].map(([k,l])=>`<button data-k="${k}" aria-pressed="${SET[k]}">${l}: ${SET[k]?'ON':'OFF'}</button>`).join('');
-  $('toggles').querySelectorAll('button').forEach(b=>b.onclick=()=>{SET[b.dataset.k]=!SET[b.dataset.k];LS.set('set',SET);if(crowdG)crowdG.gain.value=SET.sound?.05:0;drawToggles()})}
+function drawToggles(){$('toggles').innerHTML=[['sound','Sound'],['voice','Announcer voice'],['vib','Vibration'],['fx','HD graphics']].map(([k,l])=>`<button data-k="${k}" aria-pressed="${SET[k]}">${l}: ${SET[k]?'ON':'OFF'}</button>`).join('');
+  $('toggles').querySelectorAll('button').forEach(b=>b.onclick=()=>{SET[b.dataset.k]=!SET[b.dataset.k];LS.set('set',SET);if(crowdG)crowdG.gain.value=SET.sound?.05:0;if(b.dataset.k==='fx')setFX(SET.fx);drawToggles()})}
 function pauseGame(){if(!G.on||G.over)return;G.paused=true;drawToggles();$('pause').classList.remove('hide')}
 $('pbtn').onclick=pauseGame;
 $('resume').onclick=()=>{G.paused=false;$('pause').classList.add('hide')};

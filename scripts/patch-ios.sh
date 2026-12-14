@@ -17,3 +17,6 @@ echo "Patched $P"
 # App icon (1024 square, no alpha)
 cp icons/ios/AppIcon-512@2x.png ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
 echo "Icon copied"
+# Branded splash
+for f in ios/App/App/Assets.xcassets/Splash.imageset/*.png; do [ -f "$f" ] || continue; cp icons/splash/splash-square.png "$f"; done
+echo "Splash copied"

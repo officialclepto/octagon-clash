@@ -1,6 +1,10 @@
 name: iOS IPA
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: macos-latest
@@ -34,3 +38,12 @@ jobs:
         with:
           name: octagon-clash-ios-unsigned
           path: OctagonClash-unsigned.ipa
+      - name: Publish IPA to the 'ios-latest' release (sideload for testing)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ios-latest
+          name: iPhone test build (unsigned IPA)
+          make_latest: false
+          prerelease: true
+          body: Unsigned IPA. Install it on your iPhone with Sideloadly or AltStore (they sign it with your Apple ID).
+          files: OctagonClash-unsigned.ipa

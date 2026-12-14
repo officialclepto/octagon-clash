@@ -13,3 +13,6 @@ cat > $R/values/ic_launcher_background.xml <<'X'
 <resources><color name="ic_launcher_background">#05070C</color></resources>
 X
 echo "Icons copied"
+# Branded splash (replaces Capacitor's default splash everywhere it appears)
+find $R -name 'splash.png' | while read f; do case "$f" in *port*) cp icons/splash/splash-port.png "$f";; *) cp icons/splash/splash-land.png "$f";; esac; done
+echo "Splash copied"

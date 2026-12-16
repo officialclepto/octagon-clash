@@ -60,7 +60,7 @@ jobs:
         with:
           tag_name: android-latest
           name: Android build (latest)
-          prerelease: true
-          make_latest: false
+          prerelease: false
+          make_latest: true
           body: Latest Android build of Octagon Clash. Download OctagonClash.apk on your Android phone and open it to install.
           files: android/app/build/outputs/apk/debug/OctagonClash.apk
